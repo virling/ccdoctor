@@ -1,7 +1,7 @@
 {
   "name": "@virling/ccdoctor",
   "version": "0.4.1",
-  "description": "Check a Claude Code setup for broken hooks, MCP servers and plugins",
+  "description": "Claude Code doctor: find broken hooks, MCP servers and plugins in your setup",
   "type": "module",
   "bin": {
     "ccdoctor": "bin/ccdoctor.js"
@@ -19,7 +19,11 @@
     "mcp",
     "hooks",
     "doctor",
-    "diagnostics"
+    "diagnostics",
+    "claude",
+    "anthropic",
+    "claude-code-plugin",
+    "cli"
   ],
   "files": [
     "CHANGELOG.md",
