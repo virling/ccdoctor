@@ -17,8 +17,8 @@ function recentTranscripts(dir, since) {
     if (e.isDirectory() && fs.existsSync(sub)) files.push(...fs.readdirSync(sub).filter((f) => f.endsWith(".jsonl")).map((f) => path.join(sub, f)));
   }
   return files.filter((f) => {
-    const st = fs.statSync(f);
-    return st.mtimeMs >= since && st.size <= MAX_BYTES;
+    const st = fs.statSync(f, { throwIfNoEntry: false });
+    return st && st.mtimeMs >= since && st.size <= MAX_BYTES;
   });
 }
 
