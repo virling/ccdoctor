@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-10
+
 ### Fixed
 
 - The Permissions check only blames folders that exist, so `/dev/null`, wildcards, key files and deleted temp folders no longer show up as folders to add.
@@ -56,7 +58,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Warns when an MCP server is registered but the hooks it ships are missing.
 - `--json` output; exit code 1 when any check fails.
 
-[Unreleased]: https://github.com/virling/ccdoctor/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/virling/ccdoctor/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/virling/ccdoctor/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/virling/ccdoctor/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/virling/ccdoctor/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/virling/ccdoctor/compare/v0.3.0...v0.4.0
