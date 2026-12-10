@@ -156,6 +156,20 @@ test("folders read outside the project in recent sessions warn unless already ad
   assert.match(results[1].detail, /5 prompts for reads outside the project/);
 });
 
+test("paths that are not existing folders are not blamed for outside reads", async () => {
+  const { home, cwd, config, p } = setup();
+  fs.mkdirSync(path.join(home, "other"));
+  write(path.join(home, "keys", "id_server"), "key");
+  const command = `ls ${home}/other ${home}/gone ${home}/*/src // > /dev/null; ssh -i ${home}/keys/id_server host`;
+  const lines = Array.from({ length: 5 }, (_, i) => [
+    { type: "assistant", message: { role: "assistant", content: [{ type: "tool_use", id: `t${i}`, name: "Bash", input: { command } }] } },
+    { type: "user", cwd, permissionDecision: { decision: "accept", source: "user_temporary", reasonCode: "outsideReadsBlocked" }, message: { role: "user", content: [{ type: "tool_result", tool_use_id: `t${i}`, content: "ok" }] } },
+  ]).flat().map((e) => JSON.stringify(e)).join("\n");
+  write(path.join(config, "projects", cwd.replace(/[^a-zA-Z0-9]/g, "-"), "s1.jsonl"), lines);
+  const results = (await doctor(p)).filter((r) => r.section === "Permissions" && r.level === "warn");
+  assert.deepEqual(results.map((r) => r.name), ["~/other"]);
+});
+
 test("malformed hooks and servers are reported instead of crashing", async () => {
   const { config, p } = setup();
   write(path.join(config, "settings.json"), {

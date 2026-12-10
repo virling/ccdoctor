@@ -27,12 +27,15 @@ function repoRoot(dir) {
   return dir;
 }
 
+const isFolder = (d) => path.resolve(d) !== "/" && fs.statSync(d, { throwIfNoEntry: false })?.isDirectory();
+
 function folders(command, cwd, home) {
   const cds = new Set([...command.matchAll(/(?:^|[;&|]\s*)cd\s+(\S+)/g)].map((m) => m[1]));
   const dirs = [];
   for (const m of command.matchAll(/(?:^|[\s=])(~?\/[^\s;&|'"`)]+)/g)) {
     const p = m[1].replace(/^~(?=\/|$)/, home);
-    dirs.push(repoRoot(cds.has(m[1]) || !path.extname(p) ? p : path.dirname(p)));
+    const dir = repoRoot(cds.has(m[1]) || !path.extname(p) ? p : path.dirname(p));
+    if (isFolder(dir)) dirs.push(dir);
   }
   if (!dirs.length && cwd) dirs.push(repoRoot(cwd));
   return [...new Set(dirs)];
