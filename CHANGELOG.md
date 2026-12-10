@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- The Permissions check only blames folders that exist, so `/dev/null`, wildcards, key files and deleted temp folders no longer show up as folders to add.
+- A transcript deleted during the scan is skipped instead of crashing the run.
+
 ## [0.4.2] - 2026-12-01
 
 ### Changed
